@@ -70,15 +70,12 @@
 }
 
 .listbox {
-  position: absolute;
-  z-index: 50;
-  width: 100%;
+  /* Placed by the popover (fixed, under the input, as wide as it); above a
+     MUI dialog (z-index 1300). */
+  z-index: 1400;
   box-sizing: border-box;
-  top: 100%;
-  left: 0;
   max-height: min(240px, 40dvh);
   overflow-y: auto;
-  margin-top: 0.25rem;
   border-radius: 0.5rem;
   background-color: white;
   padding: 0.25rem;

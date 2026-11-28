@@ -3,14 +3,12 @@ import {
   forwardRef,
   ForwardRefRenderFunction,
   ReactNode,
-  useEffect,
   useId,
-  useRef,
 } from "react";
 import {
   Combobox,
   ComboboxItem,
-  ComboboxList,
+  ComboboxPopover,
   ComboboxProvider,
 } from "@ariakit/react";
 import FormHelperText from "@mui/material/FormHelperText";
@@ -79,20 +77,8 @@ const AutocompleteComponent: ForwardRefRenderFunction<
     selectedLabel,
   } = useAutoCompleteController({ options, value, ref });
 
-  // The list is rendered here, not in a popover, so it closes on a press
-  // outside the field and on Escape (choosing an option closes it too).
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const closeOnOutsidePress = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", closeOnOutsidePress);
-    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
-  }, [open, setOpen]);
-
   return (
-    <div ref={wrapperRef} className={styles["wrapper"]}>
+    <div className={styles["wrapper"]}>
       {label && (
         <label id={`${id}-label`} htmlFor={id} className={styles["label"]}>
           {label}
@@ -149,10 +135,19 @@ const AutocompleteComponent: ForwardRefRenderFunction<
             <ChevronUpDownIcon />
           </button>
         </div>
-        {open && matches.length > 0 && (
-          <ComboboxList
+        {/* A popover anchored to the input, with fixed positioning: a
+            scrolling container (a dialog's content) can't clip it, and it
+            stays in place in the markup, so a dialog's focus handling keeps
+            working. It closes on a press outside and on Escape. */}
+        {matches.length > 0 && (
+          <ComboboxPopover
             className={styles["listbox"]}
             aria-labelledby={label ? `${id}-label` : undefined}
+            portal={false}
+            fixed
+            sameWidth
+            gutter={4}
+            autoFocusOnShow={false}
           >
             {matches.map(({ label: optLabel, value: optValue }: any) => (
               <ComboboxItem
@@ -171,7 +166,7 @@ const AutocompleteComponent: ForwardRefRenderFunction<
                 )}
               </ComboboxItem>
             ))}
-          </ComboboxList>
+          </ComboboxPopover>
         )}
       </ComboboxProvider>
       {helperText && (
