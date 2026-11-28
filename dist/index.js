@@ -375,58 +375,57 @@ var tt = ({ options: e, value: t, ref: n }) => {
 	"item-text": "_item-text_59occ_130",
 	"item-indicator": "_item-indicator_59occ_134",
 	"combobox-error": "_combobox-error_59occ_149"
-}, H = n(({ value: e, onChange: t, options: n, placeholder: i, label: a, id: o, name: s, required: c, disabled: l, error: u, helperText: d, onBlur: f, "aria-describedby": p, "data-testid": m }, h) => {
-	let g = r(), _ = o ?? g, v = `${_}-helper-text`, { inputRef: y, matches: b, open: x, setOpen: S, searchValue: C, setSearchValue: w, selectedLabel: T } = tt({
+}, H = n(({ value: e, onChange: t, options: n, placeholder: i, label: a, id: o, required: s, disabled: c, error: l, helperText: u, onBlur: d, "aria-describedby": f, "data-testid": p }, m) => {
+	let h = r(), g = o ?? h, _ = `${g}-helper-text`, { inputRef: v, matches: y, open: b, setOpen: x, searchValue: S, setSearchValue: C, selectedLabel: w } = tt({
 		options: n,
 		value: e,
-		ref: h
+		ref: m
 	});
 	return /* @__PURE__ */ F("div", {
 		className: V.wrapper,
 		children: [
 			a && /* @__PURE__ */ P("label", {
-				id: `${_}-label`,
-				htmlFor: _,
+				id: `${g}-label`,
+				htmlFor: g,
 				className: V.label,
 				children: a
 			}),
 			/* @__PURE__ */ F(Te, {
-				open: x,
-				setOpen: S,
+				open: b,
+				setOpen: x,
 				resetValueOnHide: !0,
-				value: C,
-				setValue: w,
+				value: S,
+				setValue: C,
 				children: [/* @__PURE__ */ F("div", {
 					className: V["input-wrapper"],
 					children: [/* @__PURE__ */ P(Se, {
-						ref: y,
-						id: _,
-						name: s,
-						placeholder: T || i || "Select...",
-						className: I(V.combobox, { [V["combobox-error"]]: u }),
+						ref: v,
+						id: g,
+						placeholder: w || i || "Select...",
+						className: I(V.combobox, { [V["combobox-error"]]: l }),
 						autoSelect: !0,
-						disabled: l,
-						required: c,
-						"aria-invalid": u ? !0 : void 0,
-						"aria-describedby": [p, d ? v : void 0].filter(Boolean).join(" ") || void 0,
-						"data-testid": m,
-						onBlur: f
+						disabled: c,
+						"aria-required": s || void 0,
+						"aria-invalid": l ? !0 : void 0,
+						"aria-describedby": [f, u ? _ : void 0].filter(Boolean).join(" ") || void 0,
+						"data-testid": p,
+						onBlur: d
 					}), /* @__PURE__ */ P("button", {
 						type: "button",
 						className: V["toggle-button"],
-						onClick: () => S(!x),
+						onClick: () => x(!b),
 						tabIndex: -1,
 						"aria-hidden": "true",
-						disabled: l,
+						disabled: c,
 						children: /* @__PURE__ */ P($e, {})
 					})]
-				}), x && b.length > 0 && /* @__PURE__ */ P(we, {
+				}), b && y.length > 0 && /* @__PURE__ */ P(we, {
 					className: V.listbox,
-					"aria-labelledby": a ? `${_}-label` : void 0,
-					children: b.map(({ label: n, value: r }) => /* @__PURE__ */ F(Ce, {
+					"aria-labelledby": a ? `${g}-label` : void 0,
+					children: y.map(({ label: n, value: r }) => /* @__PURE__ */ F(Ce, {
 						className: V.item,
 						onClick: () => {
-							t(r), S(!1);
+							t(r), x(!1);
 						},
 						children: [/* @__PURE__ */ P("span", {
 							className: V["item-text"],
@@ -438,11 +437,11 @@ var tt = ({ options: e, value: t, ref: n }) => {
 					}, r))
 				})]
 			}),
-			d && /* @__PURE__ */ P(Ee, {
-				id: v,
-				error: u,
+			u && /* @__PURE__ */ P(Ee, {
+				id: _,
+				error: l,
 				sx: { mt: 0 },
-				children: d
+				children: u
 			})
 		]
 	});
@@ -1148,7 +1147,6 @@ var It = ve, Lt = ge, Rt = v, zt = S, Bt = b, Vt = x, Ht = y, Ut = re, Wt = C, G
 	return /* @__PURE__ */ P(H, {
 		...d,
 		ref: f.ref,
-		name: f.name,
 		label: o ?? s,
 		options: i,
 		required: n,

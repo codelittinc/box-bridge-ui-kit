@@ -60,6 +60,11 @@ test('errors describe invalid controls and correction submits text, selection, a
 
 test('autocomplete filters options as the user types and keeps the choice', async ({ page }) => {
   const reviewer = page.getByRole('combobox', { name: 'Reviewer', exact: true });
+  // Required for assistive technology only: the input holds the search text,
+  // so a native required or name would misreport the chosen value.
+  await expect(reviewer).toHaveAttribute('aria-required', 'true');
+  await expect(reviewer).not.toHaveAttribute('required');
+  await expect(reviewer).not.toHaveAttribute('name');
   await expect(reviewer).toHaveAccessibleDescription('Type to search');
   await reviewer.fill('gr');
   await expect(page.getByRole('option')).toHaveText(['grace@example.test']);

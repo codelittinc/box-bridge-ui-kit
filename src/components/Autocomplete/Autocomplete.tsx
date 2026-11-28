@@ -31,7 +31,7 @@ export interface AutocompleteProps {
   value?: any;
   /** The input's id; the label points at it. Generated when omitted. */
   id?: string;
-  name?: string;
+  /** Marks the field required for assistive technology (aria-required). */
   required?: boolean;
   disabled?: boolean;
   /** Marks the input invalid (aria-invalid) and shows the helper text as an error. */
@@ -54,7 +54,6 @@ const AutocompleteComponent: ForwardRefRenderFunction<
     placeholder,
     label,
     id: suppliedId,
-    name,
     required,
     disabled,
     error,
@@ -93,17 +92,20 @@ const AutocompleteComponent: ForwardRefRenderFunction<
         setValue={setSearchValue}
       >
         <div className={styles["input-wrapper"]}>
+          {/* The input holds the search text, not the chosen value: it gets no
+              name (a native submit would send the search text) and no native
+              required (the browser would refuse a form whose value is chosen
+              but whose search text is empty). react-hook-form holds the value. */}
           <Combobox
             ref={inputRef}
             id={id}
-            name={name}
             placeholder={selectedLabel || placeholder || "Select..."}
             className={classNames(styles["combobox"], {
               [styles["combobox-error"]]: error,
             })}
             autoSelect
             disabled={disabled}
-            required={required}
+            aria-required={required || undefined}
             aria-invalid={error ? true : undefined}
             aria-describedby={
               [describedBy, helperText ? helperTextId : undefined]

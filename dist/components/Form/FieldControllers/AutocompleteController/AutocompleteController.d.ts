@@ -15,6 +15,6 @@ export type AutocompleteControllerProps<T extends FieldValues> = {
     rules?: UseControllerProps<T>["rules"];
     helperText?: ReactNode;
     withObjectValue?: boolean;
-} & Omit<AutocompleteProps, "onChange" | "value" | "options" | "label" | "name" | "helperText">;
+} & Omit<AutocompleteProps, "onChange" | "value" | "options" | "label" | "helperText">;
 declare const AutocompleteController: <T extends FieldValues>({ name, control, required, rules, options, withObjectValue, label, fieldTitle, helperText, error: suppliedError, onBlur, ...rest }: AutocompleteControllerProps<T>) => import('react').JSX.Element;
 export default AutocompleteController;

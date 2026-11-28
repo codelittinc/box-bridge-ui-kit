@@ -23,7 +23,7 @@ export type AutocompleteControllerProps<T extends FieldValues> = {
   withObjectValue?: boolean;
 } & Omit<
   AutocompleteProps,
-  "onChange" | "value" | "options" | "label" | "name" | "helperText"
+  "onChange" | "value" | "options" | "label" | "helperText"
 >;
 
 const AutocompleteController = <T extends FieldValues>({
@@ -53,7 +53,6 @@ const AutocompleteController = <T extends FieldValues>({
     <Autocomplete
       {...rest}
       ref={field.ref}
-      name={field.name}
       label={label ?? fieldTitle}
       options={options}
       required={required}

@@ -13,7 +13,7 @@ export interface AutocompleteProps {
     value?: any;
     /** The input's id; the label points at it. Generated when omitted. */
     id?: string;
-    name?: string;
+    /** Marks the field required for assistive technology (aria-required). */
     required?: boolean;
     disabled?: boolean;
     /** Marks the input invalid (aria-invalid) and shows the helper text as an error. */
