@@ -23,7 +23,7 @@ import Be from "@mui/icons-material/Send";
 import Ve from "@mui/icons-material/SmartToy";
 import { Controller as He, useController as L } from "react-hook-form";
 import Ue from "@mui/utils/useForkRef";
-//#region src/theme/defaultTheme.ts
+// src/theme/defaultTheme.ts
 var R = {
 	palette: {
 		primary: { main: "#006CB7" },
@@ -81,8 +81,7 @@ var R = {
 	},
 	typography: { fontFamily: "\"Inter\", sans-serif" }
 };
-//#endregion
-//#region src/theme/deepMerge.ts
+// src/theme/deepMerge.ts
 function z(e, t) {
 	let n = { ...e };
 	for (let r in t) if (Object.prototype.hasOwnProperty.call(t, r)) {
@@ -91,8 +90,7 @@ function z(e, t) {
 	}
 	return n;
 }
-//#endregion
-//#region src/theme/focusRing.ts
+// src/theme/focusRing.ts
 var We = 3, Ge = .12, Ke = (e, t, n) => {
 	let [r, i, a] = M(e).values, [o, s, c] = M(t).values, l = (e, t) => Math.round(t * n + e * (1 - n));
 	return `rgb(${l(r, o)}, ${l(i, s)}, ${l(a, c)})`;
@@ -120,8 +118,7 @@ function Ye(e) {
 	let n = Je(t);
 	return n ? z(e, { components: { MuiCssBaseline: { styleOverrides: { ":root": { "--focus-ring": n } } } } }) : e;
 }
-//#endregion
-//#region src/theme/BoxBridgeThemeProvider.tsx
+// src/theme/BoxBridgeThemeProvider.tsx
 function Xe({ children: e, themeConfig: t }) {
 	let n = o(() => {
 		let e = t ? z(R, t) : R;
@@ -311,8 +308,7 @@ var Ze = {
 		})]
 	});
 };
-//#endregion
-//#region src/components/Autocomplete/icons/ChevronUpDownIcon.tsx
+// src/components/Autocomplete/icons/ChevronUpDownIcon.tsx
 function $e() {
 	return /* @__PURE__ */ F("svg", {
 		width: "16",
@@ -326,8 +322,7 @@ function $e() {
 		children: [/* @__PURE__ */ P("path", { d: "m7 15 5 5 5-5" }), /* @__PURE__ */ P("path", { d: "m7 9 5-5 5 5" })]
 	});
 }
-//#endregion
-//#region src/components/Autocomplete/icons/CheckIcon.tsx
+// src/components/Autocomplete/icons/CheckIcon.tsx
 function et() {
 	return /* @__PURE__ */ P("svg", {
 		viewBox: "0 0 16 16",
@@ -341,8 +336,7 @@ function et() {
 		})
 	});
 }
-//#endregion
-//#region src/components/Autocomplete/useAutoCompleteController.ts
+// src/components/Autocomplete/useAutoCompleteController.ts
 var tt = ({ options: e, value: t, ref: n }) => {
 	let [r, a] = c(!1), [l, u] = c(""), d = s(null);
 	i(n, () => ({ focus: () => d.current?.focus() }));
@@ -455,8 +449,7 @@ var tt = ({ options: e, value: t, ref: n }) => {
 	});
 });
 H.displayName = "Autocomplete";
-//#endregion
-//#region src/components/Box/Box.ts
+// src/components/Box/Box.ts
 var nt = d, rt = {
 	breadcrumb: "_breadcrumb_1ge7e_1",
 	"breadcrumb-item": "_breadcrumb-item_1ge7e_11"
@@ -496,8 +489,7 @@ var nt = d, rt = {
 	});
 });
 W.displayName = "Button";
-//#endregion
-//#region src/components/Icon/Icon.tsx
+// src/components/Icon/Icon.tsx
 var st = /* @__PURE__ */ function(e) {
 	return e.THREE_D = "3d", e.AUDIO = "audio", e.BOX_CANVAS = "box-canvas", e.BOX_NOTE = "box-note", e.DOCUMENT = "document", e.DRAWING = "drawing", e.FILE = "file", e.FOLDER = "folder", e.IMAGE = "image", e.PDF = "pdf", e.PRESENTATION = "presentation", e.SPREADSHEET = "spreadsheet", e.VIDEO = "video", e;
 }({}), ct = ({ iconKey: e, width: t = 24, height: n = 24, className: r, style: i, basePath: a = "/assets/icons/" }) => {
@@ -591,8 +583,7 @@ var st = /* @__PURE__ */ function(e) {
 	});
 });
 mt.displayName = "ColorField";
-//#endregion
-//#region src/components/DataTable/DataTablePagination.tsx
+// src/components/DataTable/DataTablePagination.tsx
 var ht = ({ pageCount: e, selectedPage: t, onPageChange: n }) => {
 	let { items: r } = ke({
 		count: e,
@@ -628,8 +619,7 @@ var ht = ({ pageCount: e, selectedPage: t, onPageChange: n }) => {
 	skeleton: "_skeleton_1ioze_1",
 	pulse: "_pulse_1ioze_1"
 };
-//#endregion
-//#region src/components/LoadingContent/LoadingContent.tsx
+// src/components/LoadingContent/LoadingContent.tsx
 function _t() {
 	return /* @__PURE__ */ P(A, {
 		direction: "column",
@@ -655,8 +645,7 @@ function _t() {
 		}, t))
 	});
 }
-//#endregion
-//#region src/components/EmptyContent/EmptyContent.tsx
+// src/components/EmptyContent/EmptyContent.tsx
 function vt({ message: e, isVisible: t, style: n }) {
 	return t ? /* @__PURE__ */ P(d, {
 		sx: {
@@ -868,8 +857,7 @@ var K = {
 		]
 	})
 });
-//#endregion
-//#region src/components/Form/Form.tsx
+// src/components/Form/Form.tsx
 function xt({ children: e, customSaveButtonText: t, disabled: n, onCancel: r, onCancelText: i, onSave: a, submitOnModEnter: o = !0 }) {
 	let c = s(null);
 	return /* @__PURE__ */ P("form", {
@@ -928,8 +916,7 @@ function xt({ children: e, customSaveButtonText: t, disabled: n, onCancel: r, on
 		})] })
 	});
 }
-//#endregion
-//#region src/components/IconButton/IconButton.ts
+// src/components/IconButton/IconButton.ts
 var St = D, Ct = O, Y = {
 	kbd: "_kbd_1o8yl_1",
 	small: "_small_1o8yl_16",
@@ -961,8 +948,7 @@ function Tt({ children: e, label: t, size: n = "medium", tone: r = "default", "d
 		})]
 	});
 }
-//#endregion
-//#region src/components/Kbd/KbdShortcut.tsx
+// src/components/Kbd/KbdShortcut.tsx
 var Et = (e, t) => e.keys.map((e) => e.label).join(e.kind === "sequence" ? ` ${t} ` : " ");
 function Dt({ shortcuts: t, isMac: n, thenLabel: r, orLabel: i, size: a = "medium", tone: o = "default", "data-testid": s }) {
 	let c = (e, t) => /* @__PURE__ */ P(G, {
@@ -999,8 +985,7 @@ function Dt({ shortcuts: t, isMac: n, thenLabel: r, orLabel: i, size: a = "mediu
 		})]
 	});
 }
-//#endregion
-//#region src/components/Link/Link.tsx
+// src/components/Link/Link.tsx
 var Ot = ({ children: e, sx: t, ...n }) => /* @__PURE__ */ P(k, {
 	...n,
 	sx: [{
@@ -1107,8 +1092,7 @@ var Mt = {
 	ToastDescription: "_ToastDescription_m2sj3_24",
 	ToastClose: "_ToastClose_m2sj3_25"
 };
-//#endregion
-//#region src/components/Toast/Toast.tsx
+// src/components/Toast/Toast.tsx
 function Ft({ open: e, title: t, message: n, severity: r = "info", onClose: i, autoHideDuration: a = 3e3, "data-testid": o }) {
 	return /* @__PURE__ */ P(ce, {
 		open: e,
@@ -1141,8 +1125,7 @@ function Ft({ open: e, title: t, message: n, severity: r = "info", onClose: i, a
 		})
 	});
 }
-//#endregion
-//#region src/components/Tooltip/Tooltip.ts
+// src/components/Tooltip/Tooltip.ts
 var It = ve, Lt = ge, Rt = v, zt = S, Bt = b, Vt = x, Ht = y, Ut = re, Wt = C, Gt = l, Kt = T, qt = ee, Jt = te, Yt = ie, Xt = h, Zt = p, Qt = ae, $t = oe, en = g, tn = m, nn = se, rn = ({ name: e, control: t, required: n, rules: r, options: i = [], withObjectValue: a = !0, label: o, fieldTitle: s, helperText: c, error: l, onBlur: u, ...d }) => {
 	let { field: f, fieldState: { error: p } } = L({
 		name: e,
@@ -1401,5 +1384,4 @@ var It = ve, Lt = ge, Rt = v, zt = S, Bt = b, Vt = x, Ht = y, Ut = re, Wt = C, G
 	sx: { "& .MuiInputBase-root": { minHeight: "100px" } },
 	...e
 });
-//#endregion
 export { Qe as Accordion, Me as AddIcon, Gt as Alert, H as Autocomplete, rn as AutocompleteController, nt as Box, Xe as BoxBridgeThemeProvider, it as Breadcrumb, W as Button, ot as ButtonCategory, U as ButtonHeight, Zt as Card, ut as Checkbox, Xt as Chip, en as CircularProgress, Ne as ClearIcon, Ae as CloseIcon, mt as ColorField, yt as DataTable, Pe as DeleteIcon, Fe as DeleteOutlineIcon, Rt as Dialog, Ht as DialogActions, Bt as DialogContent, Vt as DialogContentText, zt as DialogTitle, Wt as Divider, bt as Drawer, Ie as EditIcon, vt as EmptyContent, an as FileInputController, xt as Form, Kt as FormControl, qt as FormControlLabel, ct as Icon, St as IconButton, st as IconKey, Ct as InputAdornment, Jt as InputLabel, Tt as Kbd, Dt as KbdShortcut, Ot as Link, _t as LoadingContent, kt as Menu, Le as MenuIcon, Ut as MenuItem, jt as Modal, Re as MoreHorizIcon, tn as MuiCheckbox, Yt as Paper, Qt as Radio, Nt as RadioButton, $t as RadioGroup, on as RadioGroupController, ze as SearchIcon, nn as Select, sn as SelectController, Be as SendIcon, Ve as SmartToyIcon, Pt as Spinner, dt as Stack, un as TextAreaController, Lt as TextField, ln as TextInputController, Ft as Toast, It as Tooltip, G as Typography, z as deepMerge, R as defaultTheme, Ze as themePresets };
