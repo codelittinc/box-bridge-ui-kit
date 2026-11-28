@@ -1,14 +1,26 @@
-import { forwardRef, ForwardRefRenderFunction } from "react";
+import {
+  FocusEventHandler,
+  forwardRef,
+  ForwardRefRenderFunction,
+  ReactNode,
+  useId,
+} from "react";
 import {
   Combobox,
   ComboboxItem,
   ComboboxList,
   ComboboxProvider,
 } from "@ariakit/react";
+import FormHelperText from "@mui/material/FormHelperText";
+import classNames from "classnames";
 import { ChevronUpDownIcon } from "./icons/ChevronUpDownIcon";
 import { CheckIcon } from "./icons/CheckIcon";
-import useAutoCompleteController from "./useAutoCompleteController";
+import useAutoCompleteController, {
+  AutocompleteHandle,
+} from "./useAutoCompleteController";
 import styles from "./styles.module.css";
+
+export type { AutocompleteHandle };
 
 export interface AutocompleteProps {
   label?: string;
@@ -17,24 +29,61 @@ export interface AutocompleteProps {
   options: { label: string; value: number | string }[];
   placeholder?: string;
   value?: any;
+  /** The input's id; the label points at it. Generated when omitted. */
+  id?: string;
+  /** Marks the field required for assistive technology (aria-required). */
+  required?: boolean;
+  disabled?: boolean;
+  /** Marks the input invalid (aria-invalid) and shows the helper text as an error. */
+  error?: boolean;
+  /** Text under the field, read as the input's description. */
+  helperText?: ReactNode;
+  onBlur?: FocusEventHandler<HTMLInputElement>;
+  "aria-describedby"?: string;
+  "data-testid"?: string;
 }
 
 const AutocompleteComponent: ForwardRefRenderFunction<
-  HTMLDivElement,
+  AutocompleteHandle,
   AutocompleteProps
-> = ({ value, onChange, options, placeholder, label }, ref) => {
+> = (
+  {
+    value,
+    onChange,
+    options,
+    placeholder,
+    label,
+    id: suppliedId,
+    required,
+    disabled,
+    error,
+    helperText,
+    onBlur,
+    "aria-describedby": describedBy,
+    "data-testid": testId,
+  },
+  ref
+) => {
+  const generatedId = useId();
+  const id = suppliedId ?? generatedId;
+  const helperTextId = `${id}-helper-text`;
   const {
+    inputRef,
     matches,
     open,
     setOpen,
     searchValue,
     setSearchValue,
     selectedLabel,
-  } = useAutoCompleteController({ options, value, onChange, ref });
+  } = useAutoCompleteController({ options, value, ref });
 
   return (
     <div className={styles["wrapper"]}>
-      {label && <label className={styles["label"]}>{label}</label>}
+      {label && (
+        <label id={`${id}-label`} htmlFor={id} className={styles["label"]}>
+          {label}
+        </label>
+      )}
       <ComboboxProvider
         open={open}
         setOpen={setOpen}
@@ -43,22 +92,45 @@ const AutocompleteComponent: ForwardRefRenderFunction<
         setValue={setSearchValue}
       >
         <div className={styles["input-wrapper"]}>
+          {/* The input holds the search text, not the chosen value: it gets no
+              name (a native submit would send the search text) and no native
+              required (the browser would refuse a form whose value is chosen
+              but whose search text is empty). react-hook-form holds the value. */}
           <Combobox
+            ref={inputRef}
+            id={id}
             placeholder={selectedLabel || placeholder || "Select..."}
-            className={styles["combobox"]}
+            className={classNames(styles["combobox"], {
+              [styles["combobox-error"]]: error,
+            })}
             autoSelect
+            disabled={disabled}
+            aria-required={required || undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={
+              [describedBy, helperText ? helperTextId : undefined]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
+            data-testid={testId}
+            onBlur={onBlur}
           />
           <button
             type="button"
             className={styles["toggle-button"]}
             onClick={() => setOpen(!open)}
             tabIndex={-1}
+            aria-hidden="true"
+            disabled={disabled}
           >
             <ChevronUpDownIcon />
           </button>
         </div>
         {open && matches.length > 0 && (
-          <ComboboxList className={styles["listbox"]}>
+          <ComboboxList
+            className={styles["listbox"]}
+            aria-labelledby={label ? `${id}-label` : undefined}
+          >
             {matches.map(({ label: optLabel, value: optValue }: any) => (
               <ComboboxItem
                 key={optValue}
@@ -79,11 +151,16 @@ const AutocompleteComponent: ForwardRefRenderFunction<
           </ComboboxList>
         )}
       </ComboboxProvider>
+      {helperText && (
+        <FormHelperText id={helperTextId} error={error} sx={{ mt: 0 }}>
+          {helperText}
+        </FormHelperText>
+      )}
     </div>
   );
 };
 
-const Autocomplete = forwardRef<HTMLDivElement, AutocompleteProps>(
+const Autocomplete = forwardRef<AutocompleteHandle, AutocompleteProps>(
   AutocompleteComponent
 );
 

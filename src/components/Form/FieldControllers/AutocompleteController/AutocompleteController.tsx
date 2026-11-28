@@ -1,48 +1,78 @@
-import { Control, Controller, FieldValues, Path } from "react-hook-form";
-import Autocomplete from "../../../Autocomplete/Autocomplete";
+import { ReactNode } from "react";
+import {
+  Control,
+  FieldValues,
+  Path,
+  useController,
+  UseControllerProps,
+} from "react-hook-form";
+import Autocomplete, {
+  AutocompleteProps,
+} from "../../../Autocomplete/Autocomplete";
 
 export type AutocompleteControllerProps<T extends FieldValues> = {
-  [key: string]: any;
   control: Control<T>;
-  label: string;
   name: Path<T>;
+  /** The visible label. `fieldTitle` is accepted too, as in SelectController. */
+  label?: string;
+  fieldTitle?: string;
   options: { label: string; value: number | string }[];
   required?: boolean;
+  rules?: UseControllerProps<T>["rules"];
+  helperText?: ReactNode;
   withObjectValue?: boolean;
-};
+} & Omit<
+  AutocompleteProps,
+  "onChange" | "value" | "options" | "label" | "helperText"
+>;
 
 const AutocompleteController = <T extends FieldValues>({
   name,
   control,
   required,
+  rules,
   options = [],
   withObjectValue = true,
+  label,
+  fieldTitle,
+  helperText,
+  error: suppliedError,
+  onBlur,
   ...rest
-}: AutocompleteControllerProps<T>) => (
-  <Controller
-    name={name}
-    control={control}
-    rules={{
-      required: required && "This field is required",
-    }}
-    render={({ field: { onChange, value } }) => {
-      return (
-        <Autocomplete
-          options={options}
-          onChange={(newValue: any) => {
-            const isValueObject = typeof newValue === "object";
-            let v = newValue;
-            if (!withObjectValue && isValueObject) {
-              v = newValue.id;
-            }
-            onChange(v);
-          }}
-          value={value || null}
-          {...rest}
-        />
-      );
-    }}
-  />
-);
+}: AutocompleteControllerProps<T>) => {
+  const {
+    field,
+    fieldState: { error },
+  } = useController({
+    name,
+    control,
+    rules: { required: required && "This field is required", ...rules },
+  });
+
+  return (
+    <Autocomplete
+      {...rest}
+      ref={field.ref}
+      label={label ?? fieldTitle}
+      options={options}
+      required={required}
+      error={!!error || suppliedError}
+      helperText={error?.message ?? helperText}
+      onChange={(newValue: any) => {
+        const isValueObject = typeof newValue === "object";
+        let v = newValue;
+        if (!withObjectValue && isValueObject) {
+          v = newValue.id;
+        }
+        field.onChange(v);
+      }}
+      onBlur={(event) => {
+        field.onBlur();
+        onBlur?.(event);
+      }}
+      value={field.value || null}
+    />
+  );
+};
 
 export default AutocompleteController;
