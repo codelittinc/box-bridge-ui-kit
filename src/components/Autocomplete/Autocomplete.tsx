@@ -8,7 +8,7 @@ import {
 import {
   Combobox,
   ComboboxItem,
-  ComboboxList,
+  ComboboxPopover,
   ComboboxProvider,
 } from "@ariakit/react";
 import FormHelperText from "@mui/material/FormHelperText";
@@ -114,6 +114,15 @@ const AutocompleteComponent: ForwardRefRenderFunction<
             }
             data-testid={testId}
             onBlur={onBlur}
+            onKeyDown={(event) => {
+              // With the list open, Escape closes only the list, not a
+              // dialog the field sits in.
+              if (event.key === "Escape" && open) {
+                event.preventDefault();
+                event.stopPropagation();
+                setOpen(false);
+              }
+            }}
           />
           <button
             type="button"
@@ -126,10 +135,19 @@ const AutocompleteComponent: ForwardRefRenderFunction<
             <ChevronUpDownIcon />
           </button>
         </div>
-        {open && matches.length > 0 && (
-          <ComboboxList
+        {/* A popover anchored to the input, with fixed positioning: a
+            scrolling container (a dialog's content) can't clip it, and it
+            stays in place in the markup, so a dialog's focus handling keeps
+            working. It closes on a press outside and on Escape. */}
+        {matches.length > 0 && (
+          <ComboboxPopover
             className={styles["listbox"]}
             aria-labelledby={label ? `${id}-label` : undefined}
+            portal={false}
+            fixed
+            sameWidth
+            gutter={4}
+            autoFocusOnShow={false}
           >
             {matches.map(({ label: optLabel, value: optValue }: any) => (
               <ComboboxItem
@@ -148,7 +166,7 @@ const AutocompleteComponent: ForwardRefRenderFunction<
                 )}
               </ComboboxItem>
             ))}
-          </ComboboxList>
+          </ComboboxPopover>
         )}
       </ComboboxProvider>
       {helperText && (

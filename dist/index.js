@@ -4,7 +4,7 @@ import { Alert as l, AlertTitle as u, Box as d, Button as f, Card as p, Checkbox
 import { decomposeColor as M, getContrastRatio as be } from "@mui/material/styles";
 import { Fragment as N, jsx as P, jsxs as F } from "react/jsx-runtime";
 import xe from "@mui/icons-material/ExpandMore";
-import { Combobox as Se, ComboboxItem as Ce, ComboboxList as we, ComboboxProvider as Te } from "@ariakit/react";
+import { Combobox as Se, ComboboxItem as Ce, ComboboxPopover as we, ComboboxProvider as Te } from "@ariakit/react";
 import Ee from "@mui/material/FormHelperText";
 import I from "classnames";
 import { matchSorter as De } from "match-sorter";
@@ -365,16 +365,16 @@ var tt = ({ options: e, value: t, ref: n }) => {
 		selectedLabel: f
 	};
 }, V = {
-	wrapper: "_wrapper_59occ_1",
-	label: "_label_59occ_11",
-	"input-wrapper": "_input-wrapper_59occ_17",
-	combobox: "_combobox_59occ_24",
-	"toggle-button": "_toggle-button_59occ_55",
-	listbox: "_listbox_59occ_72",
-	item: "_item_59occ_91",
-	"item-text": "_item-text_59occ_130",
-	"item-indicator": "_item-indicator_59occ_134",
-	"combobox-error": "_combobox-error_59occ_149"
+	wrapper: "_wrapper_1rox1_1",
+	label: "_label_1rox1_11",
+	"input-wrapper": "_input-wrapper_1rox1_17",
+	combobox: "_combobox_1rox1_24",
+	"toggle-button": "_toggle-button_1rox1_55",
+	listbox: "_listbox_1rox1_72",
+	item: "_item_1rox1_88",
+	"item-text": "_item-text_1rox1_127",
+	"item-indicator": "_item-indicator_1rox1_131",
+	"combobox-error": "_combobox-error_1rox1_146"
 }, H = n(({ value: e, onChange: t, options: n, placeholder: i, label: a, id: o, required: s, disabled: c, error: l, helperText: u, onBlur: d, "aria-describedby": f, "data-testid": p }, m) => {
 	let h = r(), g = o ?? h, _ = `${g}-helper-text`, { inputRef: v, matches: y, open: b, setOpen: x, searchValue: S, setSearchValue: C, selectedLabel: w } = tt({
 		options: n,
@@ -409,7 +409,10 @@ var tt = ({ options: e, value: t, ref: n }) => {
 						"aria-invalid": l ? !0 : void 0,
 						"aria-describedby": [f, u ? _ : void 0].filter(Boolean).join(" ") || void 0,
 						"data-testid": p,
-						onBlur: d
+						onBlur: d,
+						onKeyDown: (e) => {
+							e.key === "Escape" && b && (e.preventDefault(), e.stopPropagation(), x(!1));
+						}
 					}), /* @__PURE__ */ P("button", {
 						type: "button",
 						className: V["toggle-button"],
@@ -419,9 +422,14 @@ var tt = ({ options: e, value: t, ref: n }) => {
 						disabled: c,
 						children: /* @__PURE__ */ P($e, {})
 					})]
-				}), b && y.length > 0 && /* @__PURE__ */ P(we, {
+				}), y.length > 0 && /* @__PURE__ */ P(we, {
 					className: V.listbox,
 					"aria-labelledby": a ? `${g}-label` : void 0,
+					portal: !1,
+					fixed: !0,
+					sameWidth: !0,
+					gutter: 4,
+					autoFocusOnShow: !1,
 					children: y.map(({ label: n, value: r }) => /* @__PURE__ */ F(Ce, {
 						className: V.item,
 						onClick: () => {
