@@ -1,14 +1,24 @@
 import { matchSorter } from "match-sorter";
-import { useMemo, useImperativeHandle, useRef, useState } from "react";
+import {
+  ForwardedRef,
+  RefObject,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+/** What the Autocomplete ref exposes: focus moves to the input (react-hook-form focuses invalid fields this way). */
+export type AutocompleteHandle = { focus: () => void };
 
 type Props = {
   options: { label: string; value: number | string }[];
   value?: any;
-  onChange: (value: any) => void;
-  ref: any;
+  ref: ForwardedRef<AutocompleteHandle>;
 };
 
 type Response = {
+  inputRef: RefObject<HTMLInputElement | null>;
   matches: { label: string; value: number | string }[];
   open: boolean;
   setOpen: (value: boolean) => void;
@@ -20,19 +30,14 @@ type Response = {
 const useAutoCompleteController = ({
   options,
   value,
-  onChange,
   ref,
 }: Props): Response => {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
-  const localInputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => ({
-    focus: () => {
-      if (localInputRef.current) {
-        (localInputRef.current as any).focus();
-      }
-    },
+    focus: () => inputRef.current?.focus(),
   }));
 
   const selectedLabel = useMemo(() => {
@@ -54,6 +59,7 @@ const useAutoCompleteController = ({
   }, [searchValue, value, options]);
 
   return {
+    inputRef,
     matches,
     open,
     setOpen,

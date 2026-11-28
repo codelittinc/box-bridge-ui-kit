@@ -2,7 +2,7 @@ export { BoxBridgeThemeProvider, defaultTheme, themePresets, deepMerge } from '.
 export { Accordion } from './components/Accordion';
 export type { AccordionProps } from './components/Accordion';
 export { Autocomplete } from './components/Autocomplete';
-export type { AutocompleteProps } from './components/Autocomplete';
+export type { AutocompleteProps, AutocompleteHandle } from './components/Autocomplete';
 export { Box } from './components/Box';
 export type { BoxProps } from './components/Box';
 export { Breadcrumb } from './components/Breadcrumb';

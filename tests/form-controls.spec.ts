@@ -9,14 +9,16 @@ test('visible labels focus controls, refs work, and blur reaches RHF and caller'
   await page.getByLabel('Notes').fill('A note');
   await page.getByLabel('Role').click();
   await page.getByRole('option', { name: 'Reader', exact: true }).click();
+  await page.getByLabel('Reviewer', { exact: true }).fill('grace');
+  await page.getByRole('option', { name: 'grace@example.test', exact: true }).click();
   await page.getByLabel('Proof', { exact: true }).setInputFiles({ name: 'proof.png', mimeType: 'image/png', buffer: Buffer.from('test') });
-  for (const name of ['Email', 'Notes', 'Role', 'Proof']) {
+  for (const name of ['Email', 'Notes', 'Role', 'Reviewer', 'Proof']) {
     const field = page.getByLabel(name, { exact: true });
     await expect(field).toHaveAccessibleName(name);
     await page.locator('label').filter({ hasText: new RegExp(`^${name}$`) }).click();
     await expect(field).toBeFocused();
   }
-  for (const name of ['email', 'notes', 'role', 'proof']) {
+  for (const name of ['email', 'notes', 'role', 'reviewer', 'proof']) {
     await page.getByTestId(`focus-${name}`).click();
     await expect(page.getByLabel(name[0].toUpperCase() + name.slice(1), { exact: true })).toBeFocused();
   }
@@ -33,7 +35,7 @@ test('visible labels focus controls, refs work, and blur reaches RHF and caller'
 test('errors describe invalid controls and correction submits text, selection, and file', async ({ page }) => {
   await page.getByTestId('submit').click();
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
-  for (const name of ['Email', 'Notes', 'Role', 'Proof']) {
+  for (const name of ['Email', 'Notes', 'Role', 'Reviewer', 'Proof']) {
     const field = page.getByLabel(name, { exact: true });
     await expect(field).toHaveAttribute('aria-invalid', 'true');
     await expect(field).toHaveAccessibleDescription(/This field is required/);
@@ -43,12 +45,28 @@ test('errors describe invalid controls and correction submits text, selection, a
   await page.getByLabel('Notes').fill('Please review this proof.');
   await page.getByLabel('Role').click();
   await page.getByRole('option', { name: 'Reader', exact: true }).click();
+  await page.getByLabel('Reviewer', { exact: true }).fill('ada');
+  await page.getByRole('option', { name: 'ada@example.test', exact: true }).click();
   await page.getByLabel('Proof', { exact: true }).setInputFiles({ name: 'proof.png', mimeType: 'image/png', buffer: Buffer.from('test') });
   await page.getByTestId('submit').click();
   await expect(page.getByRole('status', { name: 'Submitted data' })).toContainText('"proof":"proof.png"');
   await expect(page.getByRole('status', { name: 'Submitted data' })).toContainText('"role":"reader"');
+  await expect(page.getByRole('status', { name: 'Submitted data' })).toContainText('"reviewer":"ada"');
+  await expect(page.getByLabel('Reviewer', { exact: true })).not.toHaveAttribute('aria-invalid');
+  await expect(page.getByLabel('Reviewer', { exact: true })).toHaveAccessibleDescription('Type to search');
   await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('aria-invalid', 'false');
   await expect(page.getByLabel('Email', { exact: true })).toHaveAccessibleDescription('Use your work address. Email help');
+});
+
+test('autocomplete filters options as the user types and keeps the choice', async ({ page }) => {
+  const reviewer = page.getByRole('combobox', { name: 'Reviewer', exact: true });
+  await expect(reviewer).toHaveAccessibleDescription('Type to search');
+  await reviewer.fill('gr');
+  await expect(page.getByRole('option')).toHaveText(['grace@example.test']);
+  await page.getByRole('option', { name: 'grace@example.test', exact: true }).click();
+  await expect(reviewer).toHaveAttribute('placeholder', 'grace@example.test');
+  await page.getByTestId('submit').click();
+  await expect(reviewer).not.toHaveAttribute('aria-invalid');
 });
 
 test('full form has no automated A/AA accessibility violations before and after validation', async ({ page }) => {

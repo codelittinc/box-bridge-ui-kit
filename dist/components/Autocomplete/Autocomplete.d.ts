@@ -1,3 +1,6 @@
+import { FocusEventHandler, ReactNode } from 'react';
+import { AutocompleteHandle } from './useAutoCompleteController';
+export type { AutocompleteHandle };
 export interface AutocompleteProps {
     label?: string;
     multiple?: boolean;
@@ -8,6 +11,18 @@ export interface AutocompleteProps {
     }[];
     placeholder?: string;
     value?: any;
+    /** The input's id; the label points at it. Generated when omitted. */
+    id?: string;
+    name?: string;
+    required?: boolean;
+    disabled?: boolean;
+    /** Marks the input invalid (aria-invalid) and shows the helper text as an error. */
+    error?: boolean;
+    /** Text under the field, read as the input's description. */
+    helperText?: ReactNode;
+    onBlur?: FocusEventHandler<HTMLInputElement>;
+    "aria-describedby"?: string;
+    "data-testid"?: string;
 }
-declare const Autocomplete: import('react').ForwardRefExoticComponent<AutocompleteProps & import('react').RefAttributes<HTMLDivElement>>;
+declare const Autocomplete: import('react').ForwardRefExoticComponent<AutocompleteProps & import('react').RefAttributes<AutocompleteHandle>>;
 export default Autocomplete;
