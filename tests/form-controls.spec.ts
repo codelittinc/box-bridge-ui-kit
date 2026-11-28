@@ -74,6 +74,19 @@ test('autocomplete filters options as the user types and keeps the choice', asyn
   await expect(reviewer).not.toHaveAttribute('aria-invalid');
 });
 
+test('autocomplete closes its list on a press outside the field', async ({ page }) => {
+  const reviewer = page.getByRole('combobox', { name: 'Reviewer', exact: true });
+  await reviewer.click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await page.getByRole('heading', { name: 'Form controllers' }).click();
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  // Escape closes it too.
+  await reviewer.click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+});
+
 test('full form has no automated A/AA accessibility violations before and after validation', async ({ page }) => {
   for (const invalid of [false, true]) {
     if (invalid) await page.getByTestId('submit').click();

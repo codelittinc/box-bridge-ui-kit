@@ -3,7 +3,9 @@ import {
   forwardRef,
   ForwardRefRenderFunction,
   ReactNode,
+  useEffect,
   useId,
+  useRef,
 } from "react";
 import {
   Combobox,
@@ -77,8 +79,20 @@ const AutocompleteComponent: ForwardRefRenderFunction<
     selectedLabel,
   } = useAutoCompleteController({ options, value, ref });
 
+  // The list is rendered here, not in a popover, so it closes on a press
+  // outside the field and on Escape (choosing an option closes it too).
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, [open, setOpen]);
+
   return (
-    <div className={styles["wrapper"]}>
+    <div ref={wrapperRef} className={styles["wrapper"]}>
       {label && (
         <label id={`${id}-label`} htmlFor={id} className={styles["label"]}>
           {label}
@@ -114,6 +128,15 @@ const AutocompleteComponent: ForwardRefRenderFunction<
             }
             data-testid={testId}
             onBlur={onBlur}
+            onKeyDown={(event) => {
+              // With the list open, Escape closes only the list, not a
+              // dialog the field sits in.
+              if (event.key === "Escape" && open) {
+                event.preventDefault();
+                event.stopPropagation();
+                setOpen(false);
+              }
+            }}
           />
           <button
             type="button"
